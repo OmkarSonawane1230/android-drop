@@ -1,0 +1,11 @@
+name = "webrtc-signaling"
+main = "worker-signaling.ts"
+compatibility_date = "2024-01-01"
+
+[[durable_objects.bindings]]
+name = "SIGNALING"
+class_name = "SignalingServer"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SignalingServer"]
