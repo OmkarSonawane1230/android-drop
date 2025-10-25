@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, DragEvent } from 'react';
+import styles from './DropZone.module.css';
 
 interface DropZoneProps {
   onFilesSelected: (files: File[]) => void;
@@ -39,11 +40,12 @@ export default function DropZone({ onFilesSelected }: DropZoneProps) {
     if (files.length > 0) {
       onFilesSelected(files);
     }
+    e.target.value = '';
   };
 
   return (
     <div
-      className={`drop-zone ${isDragOver ? 'drag-over' : ''}`}
+      className={`${styles.dropZone} ${isDragOver ? styles.dragOver : ''}`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -55,23 +57,44 @@ export default function DropZone({ onFilesSelected }: DropZoneProps) {
         type="file"
         multiple
         onChange={handleFileChange}
-        style={{ display: 'none' }}
         data-testid="input-file"
       />
       
-      <svg className="drop-zone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="17 8 12 3 7 8"/>
-        <line x1="12" y1="3" x2="12" y2="15"/>
-      </svg>
+      <div className={styles.iconWrapper}>
+        <svg 
+          className={styles.icon} 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          strokeLinecap="round" 
+          strokeLinejoin="round"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
       
-      <div className="drop-zone-text">
-        <div className="drop-zone-title" data-testid="text-dropzone-title">
+      <div className={styles.content}>
+        <h3 className={styles.title} data-testid="text-dropzone-title">
           Drop files here
+        </h3>
+        <p className={styles.subtitle} data-testid="text-dropzone-subtitle">
+          or click to browse your device
+        </p>
+        <div className={styles.hint}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <span>You can select multiple files at once</span>
         </div>
-        <div className="drop-zone-subtitle" data-testid="text-dropzone-subtitle">
-          or click to browse
-        </div>
+      </div>
+      
+      <div className={styles.background}>
+        <div className={styles.grid}></div>
       </div>
     </div>
   );
